@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { useAuth, useWebsites } from '@/lib/store';
+import { useWebsites } from '@/lib/store';
 import type { WebsiteStatus } from '@/lib/types';
 import { fetchBolnaAgents, type BolnaAgentSummary } from '@/lib/api';
 import AnimatedBackground from '@/components/animated-background';
@@ -57,29 +57,16 @@ const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
 
 const Agents = () => {
   const [, setLocation] = useLocation();
-  const { isAuthenticated } = useAuth();
   const { websites, isLoading, error, fetchAllWebsites } = useWebsites();
   const [bolnaAgents, setBolnaAgents] = useState<BolnaAgentSummary[]>([]);
   const [bolnaError, setBolnaError] = useState<string | null>(null);
   const [bolnaLoading, setBolnaLoading] = useState(false);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      setLocation('/login');
-    }
-  }, [isAuthenticated, setLocation]);
+    fetchAllWebsites();
+  }, [fetchAllWebsites]);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchAllWebsites();
-    }
-  }, [isAuthenticated, fetchAllWebsites]);
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      return;
-    }
-
     setBolnaLoading(true);
     setBolnaError(null);
     fetchBolnaAgents()
@@ -93,11 +80,7 @@ const Agents = () => {
       .finally(() => {
         setBolnaLoading(false);
       });
-  }, [isAuthenticated]);
-
-  if (!isAuthenticated) {
-    return null;
-  }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#140b07] relative overflow-hidden">

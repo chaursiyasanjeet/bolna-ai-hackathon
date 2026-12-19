@@ -1,6 +1,3 @@
-// API client for Zukii backend
-const API_BASE = 'https://zukii-backend.onrender.com/api';
-
 export interface APIWebsite {
   id: string;
   url: string;
@@ -9,8 +6,10 @@ export interface APIWebsite {
   vapi_agent_id?: string;
   embed_code?: string;
   bolna_agent_id?: string | null;
+  knowledgebase_id?: string | null;
   inbound_number?: string | null;
   provider?: string | null;
+  scraped_preview?: string | null;
   created_at: string;
 }
 
@@ -18,51 +17,6 @@ interface APIError {
   message: string;
   status: number;
 }
-
-const handleResponse = async <T>(response: Response): Promise<T> => {
-  if (!response.ok) {
-    const error: APIError = {
-      message: `Request failed with status ${response.status}`,
-      status: response.status,
-    };
-    throw error;
-  }
-  return response.json();
-};
-
-// Get all websites
-export const fetchWebsites = async (): Promise<APIWebsite[]> => {
-  const response = await fetch(`${API_BASE}/websites`);
-  return handleResponse<APIWebsite[]>(response);
-};
-
-// Add a new website
-export const createWebsite = async (url: string, name: string): Promise<APIWebsite> => {
-  const response = await fetch(`${API_BASE}/websites`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ url, name }),
-  });
-  return handleResponse<APIWebsite>(response);
-};
-
-// Get a single website by ID
-export const fetchWebsite = async (id: string): Promise<APIWebsite> => {
-  const response = await fetch(`${API_BASE}/websites/${id}`);
-  return handleResponse<APIWebsite>(response);
-};
-
-// Delete a website
-export const deleteWebsite = async (id: string): Promise<void> => {
-  const response = await fetch(`${API_BASE}/websites/${id}`, {
-    method: 'DELETE',
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to delete website with status ${response.status}`);
-  }
-};
 
 const readErrorMessage = async (response: Response, fallback: string) => {
   try {
@@ -73,6 +27,47 @@ const readErrorMessage = async (response: Response, fallback: string) => {
     // Keep the fallback when the error body is not JSON.
   }
   return fallback;
+};
+
+const handleResponse = async <T>(response: Response): Promise<T> => {
+  if (!response.ok) {
+    const error: APIError = {
+      message: await readErrorMessage(response, `Request failed with status ${response.status}`),
+      status: response.status,
+    };
+    throw new Error(error.message);
+  }
+  return response.json();
+};
+
+export const fetchWebsites = async (): Promise<APIWebsite[]> => {
+  const response = await fetch('/api/websites');
+  return handleResponse<APIWebsite[]>(response);
+};
+
+export const createWebsite = async (url: string, name: string): Promise<APIWebsite> => {
+  const response = await fetch('/api/websites', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ url, name }),
+  });
+  return handleResponse<APIWebsite>(response);
+};
+
+export const fetchWebsite = async (id: string): Promise<APIWebsite> => {
+  const response = await fetch(`/api/websites/${id}`);
+  return handleResponse<APIWebsite>(response);
+};
+
+export const deleteWebsite = async (id: string): Promise<void> => {
+  const response = await fetch(`/api/websites/${id}`, {
+    method: 'DELETE',
+  });
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response, `Failed to delete website with status ${response.status}`));
+  }
 };
 
 export interface BolnaAgentSummary {
@@ -88,7 +83,6 @@ interface BolnaAgentsResponse {
   agents: BolnaAgentSummary[];
 }
 
-// List Bolna account agents through the local MCP integration
 export const fetchBolnaAgents = async (): Promise<BolnaAgentSummary[]> => {
   const response = await fetch('/api/bolna/agents');
   if (!response.ok) {
@@ -98,9 +92,8 @@ export const fetchBolnaAgents = async (): Promise<BolnaAgentSummary[]> => {
   return body.agents;
 };
 
-// Trigger an outbound call so the agent rings the given number
-export const callAgent = async (websiteId: string, number: string): Promise<{ number?: string }> => {
-  const response = await fetch(`${API_BASE}/agents/${websiteId}/call`, {
+export const callAgent = async (websiteId: string, number: string): Promise<{ number?: string; execution_id?: string }> => {
+  const response = await fetch(`/api/agents/${websiteId}/call`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

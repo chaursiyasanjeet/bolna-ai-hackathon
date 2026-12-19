@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
 import { useLocation, useParams } from 'wouter';
-import { useAuth, useWebsites } from '@/lib/store';
+import { useWebsites } from '@/lib/store';
 import type { WebsiteStatus } from '@/lib/types';
 import { callAgent, fetchWebsite } from '@/lib/api';
 import { mapAPIStatus } from '@/lib/types';
@@ -868,19 +868,11 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
 const AgentDetails = () => {
   const [, setLocation] = useLocation();
   const params = useParams<{ id: string }>();
-  const { isAuthenticated } = useAuth();
   const { getAgent } = useWebsites();
   const [copied, setCopied] = useState(false);
   const [agent, setAgent] = useState<Agent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Redirect if not authenticated
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setLocation('/login');
-    }
-  }, [isAuthenticated, setLocation]);
 
   // Fetch agent data
   useEffect(() => {
@@ -908,7 +900,7 @@ const AgentDetails = () => {
           websiteUrl: apiWebsite.url,
           status: mapAPIStatus(apiWebsite.status),
           embedCode: apiWebsite.embed_code || `<script src="https://zukii.ai/embed.js" data-agent-id="${apiWebsite.vapi_agent_id || apiWebsite.id}"></script>`,
-          vapiAgentId: apiWebsite.vapi_agent_id,
+          vapiAgentId: apiWebsite.bolna_agent_id || apiWebsite.vapi_agent_id,
           inboundNumber: apiWebsite.inbound_number || undefined,
         };
         setAgent(freshAgent);
@@ -944,7 +936,7 @@ const AgentDetails = () => {
             ...prev,
             status: freshStatus,
             embedCode: apiWebsite.embed_code || prev.embedCode,
-            vapiAgentId: apiWebsite.vapi_agent_id,
+            vapiAgentId: apiWebsite.bolna_agent_id || apiWebsite.vapi_agent_id,
             inboundNumber: apiWebsite.inbound_number || prev.inboundNumber,
           } : null);
           
@@ -995,10 +987,6 @@ const AgentDetails = () => {
       document.body.removeChild(textArea);
     }
   };
-
-  if (!isAuthenticated) {
-    return null;
-  }
 
   if (isLoading) {
     return (

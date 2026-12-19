@@ -1,15 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import Index from "./pages/index";
-import Login from "./pages/login";
-import Signup from "./pages/signup";
 import Dashboard from "./pages/dashboard";
 import Agents from "./pages/agents";
 import AgentDetails from "./pages/agent-details";
-import Profile from "./pages/profile";
 import { Provider } from "./components/provider";
 import { Toaster } from "@/components/ui/sonner";
 import SplashScreen from "./components/splash-screen";
+
+const Fallback = () => {
+        const [, setLocation] = useLocation();
+        useEffect(() => {
+                setLocation('/');
+        }, [setLocation]);
+        return null;
+};
 
 function App() {
         const [showSplash, setShowSplash] = useState(true);
@@ -38,12 +43,10 @@ function App() {
                         <div className={`transition-opacity duration-500 ${appReady ? 'opacity-100' : 'opacity-0'}`}>
                                 <Switch>
                                         <Route path="/" component={Index} />
-                                        <Route path="/login" component={Login} />
-                                        <Route path="/signup" component={Signup} />
                                         <Route path="/dashboard" component={Dashboard} />
-                                        <Route path="/profile" component={Profile} />
                                         <Route path="/agents" component={Agents} />
                                         <Route path="/agents/:id" component={AgentDetails} />
+                                        <Route component={Fallback} />
                                 </Switch>
                         </div>
                         

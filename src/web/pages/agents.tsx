@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { useAuth, useWebsites } from '@/lib/store';
 import type { WebsiteStatus } from '@/lib/types';
+import { fetchBolnaAgents, type BolnaAgentSummary } from '@/lib/api';
 import AnimatedBackground from '@/components/animated-background';
 
 const agentCapabilities = [
@@ -58,6 +59,9 @@ const Agents = () => {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
   const { websites, isLoading, error, fetchAllWebsites } = useWebsites();
+  const [bolnaAgents, setBolnaAgents] = useState<BolnaAgentSummary[]>([]);
+  const [bolnaError, setBolnaError] = useState<string | null>(null);
+  const [bolnaLoading, setBolnaLoading] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -70,6 +74,26 @@ const Agents = () => {
       fetchAllWebsites();
     }
   }, [isAuthenticated, fetchAllWebsites]);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      return;
+    }
+
+    setBolnaLoading(true);
+    setBolnaError(null);
+    fetchBolnaAgents()
+      .then((agents) => {
+        setBolnaAgents(agents);
+      })
+      .catch((err: unknown) => {
+        setBolnaAgents([]);
+        setBolnaError(err instanceof Error ? err.message : 'Failed to list Bolna agents');
+      })
+      .finally(() => {
+        setBolnaLoading(false);
+      });
+  }, [isAuthenticated]);
 
   if (!isAuthenticated) {
     return null;
@@ -133,6 +157,38 @@ const Agents = () => {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mb-10 animate-fade-in-up">
+          <h2 className="text-xl font-bold text-white mb-2 font-display">Bolna MCP agents</h2>
+          <p className="text-gray-400 text-sm mb-6 max-w-3xl">
+            These agents are loaded from your Bolna account through the Bolna MCP server.
+          </p>
+          {bolnaError && (
+            <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm">
+              {bolnaError}
+            </div>
+          )}
+          {bolnaLoading ? (
+            <div className="website-card p-6 animate-pulse">
+              <div className="h-5 bg-orange-500/20 rounded w-1/3 mb-2" />
+              <div className="h-4 bg-orange-500/10 rounded w-1/4" />
+            </div>
+          ) : bolnaAgents.length === 0 && !bolnaError ? (
+            <div className="glass-card gradient-border rounded-2xl p-6 text-gray-400 text-sm">
+              No Bolna agents found on this account.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {bolnaAgents.map((agent) => (
+                <div key={agent.id} className="website-card p-6">
+                  <h3 className="text-lg font-bold text-white mb-1 font-display truncate">{agent.name}</h3>
+                  <p className="text-sm text-gray-400 truncate mb-2">{agent.id}</p>
+                  <p className="text-xs text-orange-300">{agent.status}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {error && (

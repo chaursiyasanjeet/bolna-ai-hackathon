@@ -75,6 +75,29 @@ const readErrorMessage = async (response: Response, fallback: string) => {
   return fallback;
 };
 
+export interface BolnaAgentSummary {
+  id: string;
+  name: string;
+  status: string;
+  createdAt: string;
+}
+
+interface BolnaAgentsResponse {
+  source: 'bolna-mcp';
+  tool: 'list_agents';
+  agents: BolnaAgentSummary[];
+}
+
+// List Bolna account agents through the local MCP integration
+export const fetchBolnaAgents = async (): Promise<BolnaAgentSummary[]> => {
+  const response = await fetch('/api/bolna/agents');
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response, `Failed to list Bolna agents with status ${response.status}`));
+  }
+  const body = await response.json() as BolnaAgentsResponse;
+  return body.agents;
+};
+
 // Trigger an outbound call so the agent rings the given number
 export const callAgent = async (websiteId: string, number: string): Promise<{ number?: string }> => {
   const response = await fetch(`${API_BASE}/agents/${websiteId}/call`, {

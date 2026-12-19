@@ -111,7 +111,7 @@ const Signup = () => {
               marginBottom: '0.5rem',
               fontFamily: 'Syne, sans-serif'
             }}>
-              Create your account
+              signup
             </h1>
             <p style={{ color: '#9CA3AF', fontSize: '0.875rem' }}>
               Start building voice AI agents today

@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
   title: Zukii local API
-  version: 0.1.0
-  description: Local Worker API for the Zukii frontend. The Bolna agents route talks to Bolna MCP.
+  version: 0.2.0
+  description: Local Worker API. Websites are scraped, turned into Bolna agents, and called through Bolna MCP.
 servers:
   - url: http://localhost:5173
 paths:
@@ -32,23 +32,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BolnaAgentsResponse'
-              example:
-                source: bolna-mcp
-                tool: list_agents
-                agents:
-                  - id: 3c90c3cc-0d44-4b50-8888-8dd25736052a
-                    name: Support agent
-                    status: processed
-                    createdAt: '2026-12-01T10:00:00Z'
         '401':
           description: Bolna API key is invalid or expired
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-              example:
-                error: unauthorized
-                message: Bolna API key invalid or expired. Provide a valid Bolna API key.
         '502':
           description: Bolna MCP could not be reached or returned an unexpected payload
           content:
@@ -61,11 +50,191 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-              example:
-                error: not_configured
-                message: Set BOLNA_API_KEY to list agents through Bolna MCP.
+  /api/websites:
+    get:
+      summary: List scraped websites
+      responses:
+        '200':
+          description: Stored websites
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Website'
+    post:
+      summary: Scrape a website and create a Bolna agent
+      description: >
+        Fetches the given URL, stores the extracted text, asks Bolna MCP to
+        scrape the same URL into a knowledge base, then creates a Bolna agent
+        that answers from that content.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, name]
+              properties:
+                url:
+                  type: string
+                  format: uri
+                name:
+                  type: string
+            example:
+              name: Example
+              url: https://example.com
+      responses:
+        '201':
+          description: Website scraped and agent created when Bolna is configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Website'
+        '400':
+          description: Missing name or URL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: The website could not be scraped or Bolna MCP failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/websites/{id}:
+    get:
+      summary: Get one website
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Website record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Website'
+        '404':
+          description: Website not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Delete one website
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Website deleted
+        '404':
+          description: Website not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/agents/{id}/call:
+    post:
+      summary: Call a phone number with the website's Bolna agent
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: string
+                  example: '+919876543210'
+            example:
+              number: '+919876543210'
+      responses:
+        '200':
+          description: Bolna queued the outbound call
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallResponse'
+        '400':
+          description: Phone number is not E.164
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Website not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Website has no Bolna agent yet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: BOLNA_API_KEY is not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 components:
   schemas:
+    Website:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+          enum: [pending, completed, failed]
+        bolna_agent_id:
+          type: string
+          nullable: true
+        knowledgebase_id:
+          type: string
+          nullable: true
+        scraped_preview:
+          type: string
+          nullable: true
+        provider:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+    CallResponse:
+      type: object
+      properties:
+        number:
+          type: string
+        status:
+          type: string
+        execution_id:
+          type: string
+        message:
+          type: string
+        provider:
+          type: string
     BolnaAgent:
       type: object
       properties:

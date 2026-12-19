@@ -1,0 +1,29 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/websites'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Example",
+      "url": "https://example.com"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('returns JSON', function () {
+        pm.response.to.be.json;
+      });
+      pm.test('creates a scraped website', function () {
+        pm.expect(pm.response.code).to.eql(201);
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('string');
+        pm.expect(body.status).to.eql('completed');
+        pm.expect(body.scraped_preview).to.be.a('string').and.not.empty;
+        pm.environment.set('website_id', body.id);
+      });

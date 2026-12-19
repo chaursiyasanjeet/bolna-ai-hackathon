@@ -1,0 +1,15 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/websites'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('returns JSON', function () {
+        pm.response.to.be.json;
+      });
+      pm.test('lists websites', function () {
+        pm.expect(pm.response.code).to.eql(200);
+        pm.expect(pm.response.json()).to.be.an('array');
+      });

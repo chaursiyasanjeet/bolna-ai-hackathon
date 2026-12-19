@@ -31,6 +31,23 @@ const readBody = (req) =>
     req.on('error', reject);
   });
 
+const toolResult = (id, value) => ({
+  jsonrpc: '2.0',
+  id,
+  result: {
+    content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }],
+  },
+});
+
+const toolError = (id, text) => ({
+  jsonrpc: '2.0',
+  id,
+  result: {
+    content: [{ type: 'text', text }],
+    isError: true,
+  },
+});
+
 const server = http.createServer(async (req, res) => {
   if (req.method !== 'POST' || req.url !== '/api/mcp') {
     sendJson(res, 501, { error: 'Endpoint not defined' });
@@ -73,26 +90,62 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (payload.method === 'tools/call' && payload.params?.name === 'list_agents') {
-    if (token === 'bn-invalid') {
-      sendSse(res, {
-        jsonrpc: '2.0',
-        id: payload.id,
-        result: {
-          content: [{ type: 'text', text: 'Bolna API key invalid or expired. Provide a valid Bolna API key.' }],
-          isError: true,
-        },
-      });
-      return;
-    }
-
+  if (payload.method !== 'tools/call') {
     sendSse(res, {
       jsonrpc: '2.0',
       id: payload.id,
-      result: {
-        content: [{ type: 'text', text: JSON.stringify(agents) }],
-      },
+      error: { code: -32601, message: 'Method not found' },
     });
+    return;
+  }
+
+  if (token === 'bn-invalid') {
+    sendSse(res, toolError(payload.id, 'Bolna API key invalid or expired. Provide a valid Bolna API key.'));
+    return;
+  }
+
+  const tool = payload.params?.name;
+  const args = payload.params?.arguments || {};
+
+  if (tool === 'list_agents') {
+    sendSse(res, toolResult(payload.id, agents));
+    return;
+  }
+
+  if (tool === 'create_knowledgebase') {
+    sendSse(res, toolResult(payload.id, {
+      rag_id: '3c90c3xs0d444b5088228dd25736052a',
+      file_name: args.url || 'https://example.com',
+      status: 'processing',
+      source_type: 'url',
+    }));
+    return;
+  }
+
+  if (tool === 'get_knowledgebase') {
+    sendSse(res, toolResult(payload.id, {
+      rag_id: args.rag_id || '3c90c3xs0d444b5088228dd25736052a',
+      file_name: 'https://example.com',
+      status: 'processed',
+      vector_id: '77a3473c-c78f-4695-ba56-95b1f4f9e80b',
+    }));
+    return;
+  }
+
+  if (tool === 'create_agent') {
+    sendSse(res, toolResult(payload.id, {
+      agent_id: '123e4567-e89b-12d3-a456-426655440000',
+      state: 'created',
+    }));
+    return;
+  }
+
+  if (tool === 'start_outbound_call') {
+    sendSse(res, toolResult(payload.id, {
+      message: 'done',
+      status: 'queued',
+      execution_id: 'e7c1a2b3-4d5e-4f60-8a1b-2c3d4e5f6a7b',
+    }));
     return;
   }
 

@@ -104,7 +104,7 @@ const PhoneMockup = () => {
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500" />
               <div>
-                <div className="text-white text-sm font-medium">Zukii Assistant</div>
+                <div className="text-white text-sm font-medium">zukki ai</div>
                 <div className="text-green-400 text-xs flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
                   Online
@@ -321,7 +321,7 @@ const Landing = () => {
             >
               <img
                 src="./zukii-brand-logo.png"
-                alt="Zukii"
+                alt="zukki ai"
                 className="h-10 w-auto"
               />
             </div>
@@ -388,7 +388,7 @@ const Landing = () => {
               </h1>
               
               <p className="text-gray-400 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
-                Zukii scrapes your website, learns your content, and creates an intelligent voice assistant that answers questions about your business.
+                zukki ai scrapes your website, learns your content, and creates an intelligent voice assistant that answers questions about your business.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
@@ -535,7 +535,7 @@ const Landing = () => {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              How <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Zukii</span> Works
+              How <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">zukki ai</span> Works
             </h2>
             <p className="text-gray-500">
               From website to voice assistant in under 5 minutes
@@ -546,7 +546,7 @@ const Landing = () => {
             <TimelineStep
               number={1}
               title="Enter Your Website URL"
-              description="Paste your website's URL into the dashboard. Zukii accepts any publicly accessible website."
+              description="Paste your website's URL into the dashboard. zukki ai accepts any publicly accessible website."
             />
             <TimelineStep
               number={2}
@@ -582,7 +582,7 @@ const Landing = () => {
           
           <div className="grid md:grid-cols-3 gap-6">
             <TestimonialCard
-              quote="Zukii transformed how we handle customer questions. Our support team now focuses on complex issues while the AI handles the basics perfectly."
+              quote="zukki ai transformed how we handle customer questions. Our support team now focuses on complex issues while the AI handles the basics perfectly."
               name="Sarah Chen"
               role="Head of Support, TechFlow"
               initial="S"
@@ -635,7 +635,7 @@ const Landing = () => {
                 "1,000 conversations/mo",
                 "Basic voice AI",
                 "Community support",
-                "Zukii branding"
+                "zukki ai branding"
               ]}
               onGetStarted={() => setLocation('/signup')}
             />
@@ -681,7 +681,7 @@ const Landing = () => {
                 Ready to Give Your Website a <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Voice</span>?
               </h2>
               <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-                Join thousands of businesses using Zukii to engage visitors with intelligent voice AI.
+                Join thousands of businesses using zukki ai to engage visitors with intelligent voice AI.
               </p>
               
               <button
@@ -717,7 +717,7 @@ const Landing = () => {
             >
               <img
                 src="./zukii-brand-logo.png"
-                alt="Zukii"
+                alt="zukki ai"
                 className="h-8 w-auto opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
@@ -738,7 +738,7 @@ const Landing = () => {
             </div>
 
             <div className="text-gray-600 text-sm">
-              © {new Date().getFullYear()} Zukii. All rights reserved.
+              © {new Date().getFullYear()} zukki ai. All rights reserved.
             </div>
           </div>
         </div>

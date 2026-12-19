@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
 import { useLocation, useParams } from 'wouter';
 import { useAuth, useWebsites } from '@/lib/store';
 import type { WebsiteStatus } from '@/lib/types';
-import { fetchWebsite } from '@/lib/api';
+import { callAgent, fetchWebsite } from '@/lib/api';
 import { mapAPIStatus } from '@/lib/types';
 import { toast } from 'sonner';
 import AnimatedBackground from '@/components/animated-background';
@@ -79,6 +79,7 @@ interface Agent {
   status: WebsiteStatus;
   embedCode: string;
   vapiAgentId?: string;
+  inboundNumber?: string;
 }
 
 // Call status types
@@ -381,6 +382,109 @@ const VoiceAgentDemo = ({ agentId }: { agentId: string }) => {
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
+
+const CallerAgentSection = ({ websiteId, inboundNumber }: { websiteId: string; inboundNumber?: string }) => {
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [isCalling, setIsCalling] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleCall = async (e: FormEvent) => {
+    e.preventDefault();
+    const number = phoneNumber.trim();
+    if (!number) {
+      toast.error('Enter a phone number to call');
+      return;
+    }
+
+    setIsCalling(true);
+    setErrorMessage(null);
+    setStatusMessage(null);
+
+    try {
+      const result = await callAgent(websiteId, number);
+      const dialedNumber = result.number || number;
+      setStatusMessage(`Calling ${dialedNumber} — pick up!`);
+      toast.success('Call started', {
+        description: `The caller agent is ringing ${dialedNumber}.`,
+        icon: '📞',
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to start the call';
+      setErrorMessage(message);
+      toast.error('Call failed', {
+        description: message,
+        icon: '❌',
+      });
+    } finally {
+      setIsCalling(false);
+    }
+  };
+
+  return (
+    <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-1 opacity-0 relative overflow-hidden">
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-violet-500/20 opacity-50 animate-pulse" style={{ animationDuration: '3.5s' }} />
+
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold text-white font-display flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/30 to-cyan-500/30 flex items-center justify-center">
+              <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            Caller agent
+          </h2>
+        </div>
+
+        <p className="text-gray-400 text-sm mb-6">
+          Have this agent call a phone number, or share the inbound number so people can call the agent directly.
+        </p>
+
+        {inboundNumber && (
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20">
+            <p className="text-xs text-gray-500 mb-1">Call this agent at</p>
+            <a href={`tel:${inboundNumber}`} className="text-2xl font-bold text-emerald-400 font-display tracking-wide">
+              {inboundNumber}
+            </a>
+          </div>
+        )}
+
+        <form onSubmit={handleCall} className="flex flex-col sm:flex-row gap-3">
+          <input
+            type="tel"
+            value={phoneNumber}
+            onChange={(e) => setPhoneNumber(e.target.value)}
+            placeholder="Make it call: +9198xxxxxxxx"
+            className="flex-1 bg-[rgba(45,35,70,0.3)] border border-[rgba(139,92,246,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl px-4 input-focus"
+            disabled={isCalling}
+          />
+          <button
+            type="submit"
+            disabled={isCalling || !phoneNumber.trim()}
+            className="px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{
+              background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+            }}
+          >
+            {isCalling ? 'Calling...' : 'Call now'}
+          </button>
+        </form>
+
+        {statusMessage && (
+          <p className="mt-4 text-sm text-emerald-400">{statusMessage}</p>
+        )}
+
+        {errorMessage && (
+          <div className="mt-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+            <p className="text-rose-400 font-semibold text-sm">Could not start the call</p>
+            <p className="text-rose-400/70 text-xs mt-1">{errorMessage}</p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -805,6 +909,7 @@ const AgentDetails = () => {
           status: mapAPIStatus(apiWebsite.status),
           embedCode: apiWebsite.embed_code || `<script src="https://zukii.ai/embed.js" data-agent-id="${apiWebsite.vapi_agent_id || apiWebsite.id}"></script>`,
           vapiAgentId: apiWebsite.vapi_agent_id,
+          inboundNumber: apiWebsite.inbound_number || undefined,
         };
         setAgent(freshAgent);
         setIsLoading(false);
@@ -840,6 +945,7 @@ const AgentDetails = () => {
             status: freshStatus,
             embedCode: apiWebsite.embed_code || prev.embedCode,
             vapiAgentId: apiWebsite.vapi_agent_id,
+            inboundNumber: apiWebsite.inbound_number || prev.inboundNumber,
           } : null);
           
           if (freshStatus === 'ready') {
@@ -1010,6 +1116,11 @@ const AgentDetails = () => {
             </div>
           )}
         </div>
+
+        {/* Caller agent */}
+        {agent.status === 'ready' && (
+          <CallerAgentSection websiteId={agent.websiteId} inboundNumber={agent.inboundNumber} />
+        )}
 
         {/* Embed Code Section */}
         <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-1 opacity-0">

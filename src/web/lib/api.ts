@@ -8,6 +8,9 @@ export interface APIWebsite {
   status: 'pending' | 'completed' | 'failed';
   vapi_agent_id?: string;
   embed_code?: string;
+  bolna_agent_id?: string | null;
+  inbound_number?: string | null;
+  provider?: string | null;
   created_at: string;
 }
 
@@ -59,4 +62,30 @@ export const deleteWebsite = async (id: string): Promise<void> => {
   if (!response.ok) {
     throw new Error(`Failed to delete website with status ${response.status}`);
   }
+};
+
+const readErrorMessage = async (response: Response, fallback: string) => {
+  try {
+    const body = await response.json() as { detail?: unknown; message?: string };
+    if (typeof body.detail === 'string') return body.detail;
+    if (typeof body.message === 'string') return body.message;
+  } catch {
+    // Keep the fallback when the error body is not JSON.
+  }
+  return fallback;
+};
+
+// Trigger an outbound call so the agent rings the given number
+export const callAgent = async (websiteId: string, number: string): Promise<{ number?: string }> => {
+  const response = await fetch(`${API_BASE}/agents/${websiteId}/call`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ number }),
+  });
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response, `Failed to start call with status ${response.status}`));
+  }
+  return response.json().catch(() => ({}));
 };

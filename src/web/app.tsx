@@ -4,6 +4,7 @@ import Index from "./pages/index";
 import Login from "./pages/login";
 import Signup from "./pages/signup";
 import Dashboard from "./pages/dashboard";
+import Agents from "./pages/agents";
 import AgentDetails from "./pages/agent-details";
 import Profile from "./pages/profile";
 import { Provider } from "./components/provider";
@@ -41,6 +42,7 @@ function App() {
                                         <Route path="/signup" component={Signup} />
                                         <Route path="/dashboard" component={Dashboard} />
                                         <Route path="/profile" component={Profile} />
+                                        <Route path="/agents" component={Agents} />
                                         <Route path="/agents/:id" component={AgentDetails} />
                                 </Switch>
                         </div>

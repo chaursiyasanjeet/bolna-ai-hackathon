@@ -323,6 +323,18 @@ const Dashboard = () => {
 
             {/* User Menu */}
             <div className="flex items-center gap-4">
+              <button
+                onClick={() => setLocation('/dashboard')}
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Dashboard
+              </button>
+              <button
+                onClick={() => setLocation('/agents')}
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                AI agent
+              </button>
               <div className="hidden sm:flex items-center gap-2 text-sm text-gray-400">
                 <span>{user?.email}</span>
               </div>

@@ -25,7 +25,7 @@ const FloatingParticles = () => {
       duration: `${10 + Math.random() * 15}s`,
       delay: `${Math.random() * 10}s`,
       size: 2 + Math.random() * 4,
-      color: ['rgba(139, 92, 246, 0.5)', 'rgba(34, 211, 238, 0.4)', 'rgba(244, 114, 182, 0.4)'][Math.floor(Math.random() * 3)],
+      color: ['rgba(249, 115, 22, 0.5)', 'rgba(251, 191, 36, 0.4)', 'rgba(251, 113, 133, 0.4)'][Math.floor(Math.random() * 3)],
     }));
   }, []);
 

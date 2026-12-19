@@ -349,13 +349,7 @@ const Landing = () => {
 
             <div className="flex items-center gap-3">
               <button
-                onClick={() => setLocation('/login')}
-                className="text-gray-400 hover:text-white transition-colors text-sm"
-              >
-                Login
-              </button>
-              <button
-                onClick={() => setLocation('/signup')}
+                onClick={() => setLocation('/dashboard')}
                 className="bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2 rounded-lg text-white font-medium text-sm hover:opacity-90 transition-opacity"
               >
                 Get Started
@@ -393,7 +387,7 @@ const Landing = () => {
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
                 <button
-                  onClick={() => setLocation('/signup')}
+                  onClick={() => setLocation('/dashboard')}
                   className="bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-4 rounded-xl text-white font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
                 >
                   Get Started Free
@@ -637,7 +631,7 @@ const Landing = () => {
                 "Community support",
                 "zukki ai branding"
               ]}
-              onGetStarted={() => setLocation('/signup')}
+              onGetStarted={() => setLocation('/dashboard')}
             />
             <PricingCard
               name="Pro"
@@ -651,7 +645,7 @@ const Landing = () => {
                 "Analytics dashboard"
               ]}
               popular
-              onGetStarted={() => setLocation('/signup')}
+              onGetStarted={() => setLocation('/dashboard')}
             />
             <PricingCard
               name="Enterprise"
@@ -664,7 +658,7 @@ const Landing = () => {
                 "White-label solution",
                 "API access"
               ]}
-              onGetStarted={() => setLocation('/signup')}
+              onGetStarted={() => setLocation('/dashboard')}
             />
           </div>
         </div>
@@ -685,7 +679,7 @@ const Landing = () => {
               </p>
               
               <button
-                onClick={() => setLocation('/signup')}
+                onClick={() => setLocation('/dashboard')}
                 className="bg-gradient-to-r from-orange-500 to-amber-500 px-10 py-4 rounded-xl text-white font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2"
               >
                 Start Building Your Voice Agent
@@ -729,11 +723,8 @@ const Landing = () => {
               <button onClick={() => scrollToSection('pricing')} className="text-gray-500 hover:text-white transition-colors">
                 Pricing
               </button>
-              <button onClick={() => setLocation('/login')} className="text-gray-500 hover:text-white transition-colors">
-                Login
-              </button>
-              <button onClick={() => setLocation('/signup')} className="text-gray-500 hover:text-white transition-colors">
-                Sign Up
+              <button onClick={() => setLocation('/dashboard')} className="text-gray-500 hover:text-white transition-colors">
+                Dashboard
               </button>
             </div>
 

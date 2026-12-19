@@ -1,0 +1,9 @@
+version: 1
+name: bolna-mcp
+slug: bolna-mcp
+protocol: http
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

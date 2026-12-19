@@ -1,0 +1,22 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/bolna/agents'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('returns JSON', function () {
+        pm.response.to.be.json;
+      });
+      pm.test('documents success or a handled Bolna MCP error', function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401, 502, 503]);
+      });
+      if (pm.response.code === 200) {
+        pm.test('lists agents from Bolna MCP', function () {
+          const body = pm.response.json();
+          pm.expect(body.source).to.eql('bolna-mcp');
+          pm.expect(body.tool).to.eql('list_agents');
+          pm.expect(body.agents).to.be.an('array');
+        });
+      }

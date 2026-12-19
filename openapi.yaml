@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Zukii local API
+  version: 0.1.0
+  description: Local Worker API for the Zukii frontend. The Bolna agents route talks to Bolna MCP.
+servers:
+  - url: http://localhost:5173
+paths:
+  /api/ping:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Worker is up
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/bolna/agents:
+    get:
+      summary: List Bolna agents through MCP
+      description: >
+        Calls the Bolna MCP tool `list_agents` at https://mcp.bolna.ai/api/mcp
+        using BOLNA_API_KEY. This is a read-only lookup and does not place calls.
+      responses:
+        '200':
+          description: Agents returned by Bolna MCP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BolnaAgentsResponse'
+              example:
+                source: bolna-mcp
+                tool: list_agents
+                agents:
+                  - id: 3c90c3cc-0d44-4b50-8888-8dd25736052a
+                    name: Support agent
+                    status: processed
+                    createdAt: '2026-12-01T10:00:00Z'
+        '401':
+          description: Bolna API key is invalid or expired
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: unauthorized
+                message: Bolna API key invalid or expired. Provide a valid Bolna API key.
+        '502':
+          description: Bolna MCP could not be reached or returned an unexpected payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: BOLNA_API_KEY is not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: not_configured
+                message: Set BOLNA_API_KEY to list agents through Bolna MCP.
+components:
+  schemas:
+    BolnaAgent:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+    BolnaAgentsResponse:
+      type: object
+      required: [source, tool, agents]
+      properties:
+        source:
+          type: string
+          enum: [bolna-mcp]
+        tool:
+          type: string
+          enum: [list_agents]
+        agents:
+          type: array
+          items:
+            $ref: '#/components/schemas/BolnaAgent'
+    ErrorResponse:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+        message:
+          type: string

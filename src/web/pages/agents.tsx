@@ -4,6 +4,27 @@ import { useAuth, useWebsites } from '@/lib/store';
 import type { WebsiteStatus } from '@/lib/types';
 import AnimatedBackground from '@/components/animated-background';
 
+const agentCapabilities = [
+  {
+    step: '1',
+    title: 'Scrape the website',
+    description:
+      'The agent visits the site you added and reads the pages, products, FAQs, and other public content.',
+  },
+  {
+    step: '2',
+    title: 'Gather the information',
+    description:
+      'It collects that content into knowledge about the website, so answers stay tied to what the site actually says.',
+  },
+  {
+    step: '3',
+    title: 'Call the agent',
+    description:
+      'Once the agent is ready, a person can call it and ask anything about that website. The agent answers from the information it gathered.',
+  },
+];
+
 const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
   const config = {
     pending: {
@@ -90,10 +111,29 @@ const Agents = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="mb-10 animate-fade-in-up">
           <h1 className="text-4xl font-bold text-white mb-2 font-display">AI agent</h1>
-          <p className="text-gray-400">
-            Open an agent to view its number, embed code, and caller tools.
+          <p className="text-gray-400 max-w-3xl">
+            Each agent scrapes a website, gathers its information, and then takes calls.
+            A person can call the agent and ask anything about that website.
           </p>
         </div>
+
+        <section className="mb-10 animate-fade-in-up">
+          <h2 className="text-xl font-bold text-white mb-2 font-display">What this agent can do</h2>
+          <p className="text-gray-400 text-sm mb-6 max-w-3xl">
+            Add a website, let the agent learn it, then share the number so callers can ask about the site.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {agentCapabilities.map((item) => (
+              <div key={item.step} className="glass-card gradient-border rounded-2xl p-6">
+                <div className="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-sm font-semibold flex items-center justify-center mb-4">
+                  {item.step}
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 font-display">{item.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {error && (
           <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm">
@@ -113,8 +153,9 @@ const Agents = () => {
         ) : websites.length === 0 ? (
           <div className="glass-card gradient-border rounded-3xl p-12 text-center">
             <h2 className="text-2xl font-bold text-white mb-3 font-display">No AI agents yet</h2>
-            <p className="text-gray-400 mb-8">
-              Add a website from the dashboard to create your first AI agent.
+            <p className="text-gray-400 mb-8 max-w-xl mx-auto">
+              Add a website from the dashboard. The agent will scrape it, gather the information,
+              and then be ready for calls where people can ask anything about that site.
             </p>
             <button
               onClick={() => setLocation('/dashboard')}
@@ -136,6 +177,9 @@ const Agents = () => {
                   </div>
                   <StatusBadge status={website.status} />
                 </div>
+                <p className="text-sm text-gray-400 mb-4">
+                  Scrapes this website, gathers its information, then answers questions about it on a call.
+                </p>
                 <button
                   onClick={() => setLocation(`/agents/${website.id}`)}
                   disabled={website.status !== 'ready'}

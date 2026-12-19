@@ -24,7 +24,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
 
   return (
     <div 
-      className={`fixed inset-0 z-[9999] bg-[#050208] flex items-center justify-center transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[9999] bg-[#140b07] flex items-center justify-center transition-opacity duration-500 ${
         phase === 'exit' ? 'opacity-0' : 'opacity-100'
       }`}
     >
@@ -34,9 +34,9 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
           className="absolute w-[200%] h-[200%] -top-1/2 -left-1/2 opacity-50"
           style={{
             background: `
-              radial-gradient(ellipse 40% 30% at 30% 40%, rgba(34, 211, 238, 0.3) 0%, transparent 70%),
-              radial-gradient(ellipse 35% 40% at 70% 60%, rgba(139, 92, 246, 0.25) 0%, transparent 70%),
-              radial-gradient(ellipse 30% 35% at 50% 50%, rgba(45, 212, 191, 0.2) 0%, transparent 70%)
+              radial-gradient(ellipse 40% 30% at 30% 40%, rgba(251, 191, 36, 0.3) 0%, transparent 70%),
+              radial-gradient(ellipse 35% 40% at 70% 60%, rgba(249, 115, 22, 0.25) 0%, transparent 70%),
+              radial-gradient(ellipse 30% 35% at 50% 50%, rgba(251, 146, 60, 0.2) 0%, transparent 70%)
             `,
             animation: 'splash-aurora 3s ease-in-out infinite',
           }}
@@ -49,7 +49,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
           phase === 'enter' ? 'scale-50 opacity-0' : phase === 'hold' ? 'scale-100 opacity-100' : 'scale-150 opacity-0'
         }`}
         style={{
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.1) 40%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(249, 115, 22, 0.1) 40%, transparent 70%)',
           filter: 'blur(40px)',
         }}
       />
@@ -58,7 +58,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
       {[...Array(3)].map((_, i) => (
         <div
           key={i}
-          className={`absolute rounded-full border border-blue-500/20 transition-all duration-700 ${
+          className={`absolute rounded-full border border-orange-500/20 transition-all duration-700 ${
             phase === 'enter' ? 'scale-0 opacity-0' : phase === 'hold' ? 'opacity-100' : 'scale-150 opacity-0'
           }`}
           style={{
@@ -96,7 +96,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
             alt="Zukii"
             className="relative h-[250px] w-auto"
             style={{
-              filter: 'drop-shadow(0 0 50px rgba(59, 130, 246, 0.6))',
+              filter: 'drop-shadow(0 0 50px rgba(249, 115, 22, 0.6))',
             }}
           />
         </div>
@@ -120,7 +120,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps) => {
             {[...Array(3)].map((_, i) => (
               <div
                 key={i}
-                className="w-2 h-2 rounded-full bg-blue-400"
+                className="w-2 h-2 rounded-full bg-amber-400"
                 style={{
                   animation: 'splash-dot-bounce 1s ease-in-out infinite',
                   animationDelay: `${i * 0.15}s`,

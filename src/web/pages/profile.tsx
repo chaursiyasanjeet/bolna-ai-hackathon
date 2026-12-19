@@ -98,7 +98,7 @@ const Profile = () => {
   const userInitial = user.name?.charAt(0).toUpperCase() || 'U';
 
   return (
-    <div className="min-h-screen bg-[#050208] relative overflow-hidden">
+    <div className="min-h-screen bg-[#140b07] relative overflow-hidden">
       <AnimatedBackground />
 
       {/* Navigation */}
@@ -127,7 +127,7 @@ const Profile = () => {
                 src="/zukii-brand-logo.png"
                 alt="Zukii"
                 className="h-20 md:h-[85px] w-auto"
-                style={{ filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))' }}
+                style={{ filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.5))' }}
               />
             </div>
           </div>
@@ -141,8 +141,8 @@ const Profile = () => {
           <div className="text-center mb-10">
             {/* Avatar */}
             <div className="relative inline-block mb-4">
-              <div className="w-28 h-28 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 p-[3px]">
-                <div className="w-full h-full rounded-full bg-[#0a0612] flex items-center justify-center">
+              <div className="w-28 h-28 rounded-full bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 p-[3px]">
+                <div className="w-full h-full rounded-full bg-[#1c120c] flex items-center justify-center">
                   {user.avatar ? (
                     <img src={user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                   ) : (
@@ -150,7 +150,7 @@ const Profile = () => {
                   )}
                 </div>
               </div>
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 blur-xl opacity-30" />
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 blur-xl opacity-30" />
             </div>
             
             {/* User Info */}
@@ -162,11 +162,11 @@ const Profile = () => {
           <div className="space-y-6">
             {/* Edit Profile Section */}
             <div className="glass-card gradient-border rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
+              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
               
               <h2 className="text-xl font-bold text-white mb-6 font-display flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
@@ -182,13 +182,13 @@ const Profile = () => {
                         type="text"
                         value={newName}
                         onChange={(e) => setNewName(e.target.value)}
-                        className="flex-1 h-12 px-4 bg-[rgba(30,25,50,0.8)] border border-[rgba(139,92,246,0.3)] rounded-xl text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
+                        className="flex-1 h-12 px-4 bg-[rgba(40,24,14,0.8)] border border-[rgba(249,115,22,0.3)] rounded-xl text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all"
                         placeholder="Your name"
                       />
                       <button
                         onClick={handleSaveName}
                         disabled={isSaving}
-                        className="px-6 h-12 bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-violet-500/25 transition-all disabled:opacity-50"
+                        className="px-6 h-12 bg-gradient-to-r from-orange-600 to-rose-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all disabled:opacity-50"
                       >
                         {isSaving ? 'Saving...' : 'Save'}
                       </button>
@@ -203,11 +203,11 @@ const Profile = () => {
                       </button>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between bg-[rgba(30,25,50,0.5)] border border-[rgba(139,92,246,0.2)] rounded-xl px-4 h-12">
+                    <div className="flex items-center justify-between bg-[rgba(40,24,14,0.5)] border border-[rgba(249,115,22,0.2)] rounded-xl px-4 h-12">
                       <span className="text-white">{user.name}</span>
                       <button
                         onClick={() => setIsEditingName(true)}
-                        className="text-violet-400 hover:text-violet-300 text-sm font-medium transition-colors"
+                        className="text-orange-400 hover:text-orange-300 text-sm font-medium transition-colors"
                       >
                         Edit
                       </button>
@@ -217,7 +217,7 @@ const Profile = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                  <div className="flex items-center justify-between bg-[rgba(30,25,50,0.5)] border border-[rgba(139,92,246,0.2)] rounded-xl px-4 h-12">
+                  <div className="flex items-center justify-between bg-[rgba(40,24,14,0.5)] border border-[rgba(249,115,22,0.2)] rounded-xl px-4 h-12">
                     <span className="text-gray-400">{user.email}</span>
                     <span className="text-xs text-gray-500">Cannot be changed</span>
                   </div>
@@ -227,11 +227,11 @@ const Profile = () => {
 
             {/* Change Password Section */}
             <div className="glass-card gradient-border rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
+              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
               
               <h2 className="text-xl font-bold text-white mb-6 font-display flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                 </div>
@@ -245,7 +245,7 @@ const Profile = () => {
                     type="password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full h-12 px-4 bg-[rgba(30,25,50,0.8)] border border-[rgba(139,92,246,0.3)] rounded-xl text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
+                    className="w-full h-12 px-4 bg-[rgba(40,24,14,0.8)] border border-[rgba(249,115,22,0.3)] rounded-xl text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all"
                     placeholder="••••••••"
                   />
                 </div>
@@ -256,7 +256,7 @@ const Profile = () => {
                     type="password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full h-12 px-4 bg-[rgba(30,25,50,0.8)] border border-[rgba(139,92,246,0.3)] rounded-xl text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
+                    className="w-full h-12 px-4 bg-[rgba(40,24,14,0.8)] border border-[rgba(249,115,22,0.3)] rounded-xl text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all"
                     placeholder="••••••••"
                   />
                 </div>
@@ -267,7 +267,7 @@ const Profile = () => {
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full h-12 px-4 bg-[rgba(30,25,50,0.8)] border border-[rgba(139,92,246,0.3)] rounded-xl text-white focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
+                    className="w-full h-12 px-4 bg-[rgba(40,24,14,0.8)] border border-[rgba(249,115,22,0.3)] rounded-xl text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 outline-none transition-all"
                     placeholder="••••••••"
                   />
                 </div>
@@ -275,7 +275,7 @@ const Profile = () => {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="w-full h-12 bg-gradient-to-r from-cyan-600 to-violet-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/25 transition-all disabled:opacity-50"
+                  className="w-full h-12 bg-gradient-to-r from-amber-600 to-orange-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-amber-500/25 transition-all disabled:opacity-50"
                 >
                   {isSaving ? 'Updating...' : 'Update Password'}
                 </button>
@@ -284,7 +284,7 @@ const Profile = () => {
 
             {/* Subscription Section */}
             <div className="glass-card gradient-border rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
+              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
               
               <h2 className="text-xl font-bold text-white mb-6 font-display flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
@@ -295,7 +295,7 @@ const Profile = () => {
                 Subscription Plan
               </h2>
 
-              <div className="bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20 rounded-xl p-6">
+              <div className="bg-gradient-to-br from-emerald-500/10 to-amber-500/10 border border-emerald-500/20 rounded-xl p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -325,7 +325,7 @@ const Profile = () => {
 
                 <button
                   onClick={() => setLocation('/#pricing')}
-                  className="w-full h-12 bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-violet-500/25 transition-all"
+                  className="w-full h-12 bg-gradient-to-r from-orange-600 to-rose-600 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all"
                 >
                   Upgrade Plan
                 </button>

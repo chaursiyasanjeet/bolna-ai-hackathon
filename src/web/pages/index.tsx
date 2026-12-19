@@ -25,7 +25,7 @@ const Index = () => {
   // If authenticated, show loading while redirecting
   if (isLoading && isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#050208] flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#140b07] flex items-center justify-center relative overflow-hidden">
         <AnimatedBackground />
         
         <div className="text-center relative z-10 animate-fade-in">
@@ -34,12 +34,12 @@ const Index = () => {
               src="/zukii-brand-logo.png"
               alt="Zukii"
               className="h-[150px] w-auto animate-glow-pulse"
-              style={{ filter: 'drop-shadow(0 0 30px rgba(59, 130, 246, 0.5))' }}
+              style={{ filter: 'drop-shadow(0 0 30px rgba(249, 115, 22, 0.5))' }}
             />
           </div>
           <div className="flex items-center justify-center gap-3 text-gray-400">
             <div className="relative">
-              <div className="w-5 h-5 border-2 border-violet-500/30 border-t-violet-500 rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
             </div>
             <span className="text-sm font-medium">Loading your workspace...</span>
           </div>
@@ -51,9 +51,9 @@ const Index = () => {
   // Show loading spinner briefly while determining auth state
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#050208] flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#140b07] flex items-center justify-center relative overflow-hidden">
         <AnimatedBackground />
-        <div className="w-8 h-8 border-2 border-violet-500/30 border-t-violet-500 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
       </div>
     );
   }

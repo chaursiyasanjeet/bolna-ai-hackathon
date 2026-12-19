@@ -51,7 +51,7 @@ const Signup = () => {
     <div 
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #050208 0%, #0a0514 50%, #050208 100%)',
+        background: 'linear-gradient(135deg, #140b07 0%, #1a0e09 50%, #140b07 100%)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -64,7 +64,7 @@ const Signup = () => {
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'radial-gradient(ellipse 80% 60% at 50% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 60%)',
+          background: 'radial-gradient(ellipse 80% 60% at 50% 30%, rgba(249, 115, 22, 0.12) 0%, transparent 60%)',
           pointerEvents: 'none',
           zIndex: 0
         }}
@@ -88,7 +88,7 @@ const Signup = () => {
             style={{ 
               height: '200px', 
               width: 'auto',
-              filter: 'drop-shadow(0 0 25px rgba(59, 130, 246, 0.5))'
+              filter: 'drop-shadow(0 0 25px rgba(249, 115, 22, 0.5))'
             }}
           />
         </div>
@@ -96,8 +96,8 @@ const Signup = () => {
         {/* Card */}
         <div 
           style={{
-            background: 'rgba(20, 15, 35, 0.8)',
-            border: '1px solid rgba(139, 92, 246, 0.2)',
+            background: 'rgba(28, 18, 12, 0.8)',
+            border: '1px solid rgba(249, 115, 22, 0.2)',
             borderRadius: '24px',
             padding: '2rem',
             backdropFilter: 'blur(10px)'
@@ -160,8 +160,8 @@ const Signup = () => {
                   width: '100%',
                   height: '48px',
                   padding: '0 16px',
-                  background: 'rgba(30, 25, 50, 0.8)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(40, 24, 14, 0.8)',
+                  border: '1px solid rgba(249, 115, 22, 0.3)',
                   borderRadius: '12px',
                   color: 'white',
                   fontSize: '1rem',
@@ -169,11 +169,11 @@ const Signup = () => {
                   boxSizing: 'border-box'
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#8B5CF6';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(139, 92, 246, 0.2)';
+                  e.target.style.borderColor = '#F97316';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(249, 115, 22, 0.2)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                  e.target.style.borderColor = 'rgba(249, 115, 22, 0.3)';
                   e.target.style.boxShadow = 'none';
                 }}
               />
@@ -203,8 +203,8 @@ const Signup = () => {
                   width: '100%',
                   height: '48px',
                   padding: '0 16px',
-                  background: 'rgba(30, 25, 50, 0.8)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(40, 24, 14, 0.8)',
+                  border: '1px solid rgba(249, 115, 22, 0.3)',
                   borderRadius: '12px',
                   color: 'white',
                   fontSize: '1rem',
@@ -212,11 +212,11 @@ const Signup = () => {
                   boxSizing: 'border-box'
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#8B5CF6';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(139, 92, 246, 0.2)';
+                  e.target.style.borderColor = '#F97316';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(249, 115, 22, 0.2)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                  e.target.style.borderColor = 'rgba(249, 115, 22, 0.3)';
                   e.target.style.boxShadow = 'none';
                 }}
               />
@@ -246,8 +246,8 @@ const Signup = () => {
                   width: '100%',
                   height: '48px',
                   padding: '0 16px',
-                  background: 'rgba(30, 25, 50, 0.8)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(40, 24, 14, 0.8)',
+                  border: '1px solid rgba(249, 115, 22, 0.3)',
                   borderRadius: '12px',
                   color: 'white',
                   fontSize: '1rem',
@@ -255,11 +255,11 @@ const Signup = () => {
                   boxSizing: 'border-box'
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#8B5CF6';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(139, 92, 246, 0.2)';
+                  e.target.style.borderColor = '#F97316';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(249, 115, 22, 0.2)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(139, 92, 246, 0.3)';
+                  e.target.style.borderColor = 'rgba(249, 115, 22, 0.3)';
                   e.target.style.boxShadow = 'none';
                 }}
               />
@@ -274,7 +274,7 @@ const Signup = () => {
               style={{
                 width: '100%',
                 height: '48px',
-                background: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)',
+                background: 'linear-gradient(135deg, #F97316 0%, #EA580C 100%)',
                 border: 'none',
                 borderRadius: '12px',
                 color: 'white',
@@ -291,7 +291,7 @@ const Signup = () => {
               onMouseEnter={(e) => {
                 if (!isLoading) {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(139, 92, 246, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(249, 115, 22, 0.4)';
                 }
               }}
               onMouseLeave={(e) => {
@@ -336,7 +336,7 @@ const Signup = () => {
             <span
               onClick={() => setLocation('/login')}
               style={{ 
-                color: '#A78BFA', 
+                color: '#FDBA74', 
                 cursor: 'pointer',
                 fontWeight: 500
               }}

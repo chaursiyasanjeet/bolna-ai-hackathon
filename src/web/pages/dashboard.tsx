@@ -17,7 +17,7 @@ const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
     scraping: { 
       label: 'Scraping', 
       dotClass: 'status-dot-scraping',
-      bgClass: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400' 
+      bgClass: 'bg-orange-500/10 border-orange-500/30 text-orange-400' 
     },
     ready: { 
       label: 'Ready', 
@@ -51,17 +51,17 @@ const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
 // Skeleton loader for website cards
 const WebsiteCardSkeleton = () => (
   <div className="website-card p-6 animate-pulse">
-    <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent" />
+    <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent" />
     <div className="flex items-start justify-between mb-4">
       <div className="flex-1 min-w-0">
-        <div className="h-5 bg-violet-500/20 rounded w-3/4 mb-2" />
-        <div className="h-4 bg-violet-500/10 rounded w-1/2" />
+        <div className="h-5 bg-orange-500/20 rounded w-3/4 mb-2" />
+        <div className="h-4 bg-orange-500/10 rounded w-1/2" />
       </div>
-      <div className="h-7 bg-violet-500/20 rounded-full w-20" />
+      <div className="h-7 bg-orange-500/20 rounded-full w-20" />
     </div>
     <div className="flex gap-3 mt-6">
-      <div className="flex-1 h-10 bg-violet-500/10 rounded-xl" />
-      <div className="h-10 w-10 bg-violet-500/10 rounded-xl" />
+      <div className="flex-1 h-10 bg-orange-500/10 rounded-xl" />
+      <div className="h-10 w-10 bg-orange-500/10 rounded-xl" />
     </div>
   </div>
 );
@@ -118,8 +118,8 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 p-[2px] cursor-pointer transition-transform hover:scale-105">
-          <div className="w-full h-full rounded-full bg-[#0a0612] flex items-center justify-center text-white font-bold text-sm">
+        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 p-[2px] cursor-pointer transition-transform hover:scale-105">
+          <div className="w-full h-full rounded-full bg-[#1c120c] flex items-center justify-center text-white font-bold text-sm">
             {user?.avatar ? (
               <img src={user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
             ) : (
@@ -127,7 +127,7 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
             )}
           </div>
         </div>
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300" />
       </button>
 
       <div
@@ -140,11 +140,11 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
           }
         `}
       >
-        <div className="bg-[rgba(20,15,35,0.95)] backdrop-blur-xl border border-[rgba(139,92,246,0.3)] rounded-2xl shadow-2xl shadow-violet-500/10 overflow-hidden">
-          <div className="px-4 py-4 border-b border-[rgba(139,92,246,0.2)]">
+        <div className="bg-[rgba(28,18,12,0.95)] backdrop-blur-xl border border-[rgba(249,115,22,0.3)] rounded-2xl shadow-2xl shadow-orange-500/10 overflow-hidden">
+          <div className="px-4 py-4 border-b border-[rgba(249,115,22,0.2)]">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 p-[2px] flex-shrink-0">
-                <div className="w-full h-full rounded-full bg-[#0a0612] flex items-center justify-center text-white font-bold text-lg">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 via-rose-500 to-amber-500 p-[2px] flex-shrink-0">
+                <div className="w-full h-full rounded-full bg-[#1c120c] flex items-center justify-center text-white font-bold text-lg">
                   {user?.avatar ? (
                     <img src={user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                   ) : (
@@ -165,10 +165,10 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
                 setIsOpen(false);
                 onNavigate('/profile');
               }}
-              className="w-full px-4 py-3 flex items-center gap-3 text-gray-300 hover:text-white hover:bg-violet-500/10 transition-colors"
+              className="w-full px-4 py-3 flex items-center gap-3 text-gray-300 hover:text-white hover:bg-orange-500/10 transition-colors"
             >
-              <div className="w-8 h-8 rounded-lg bg-violet-500/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                <svg className="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
@@ -180,10 +180,10 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
                 setIsOpen(false);
                 onNavigate('/profile');
               }}
-              className="w-full px-4 py-3 flex items-center gap-3 text-gray-300 hover:text-white hover:bg-violet-500/10 transition-colors"
+              className="w-full px-4 py-3 flex items-center gap-3 text-gray-300 hover:text-white hover:bg-orange-500/10 transition-colors"
             >
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                <svg className="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -192,7 +192,7 @@ const ProfileDropdown = ({ user, onLogout, onNavigate }: ProfileDropdownProps) =
             </button>
           </div>
 
-          <div className="border-t border-[rgba(139,92,246,0.2)] py-2">
+          <div className="border-t border-[rgba(249,115,22,0.2)] py-2">
             <button
               onClick={() => {
                 setIsOpen(false);
@@ -304,7 +304,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050208] relative overflow-hidden">
+    <div className="min-h-screen bg-[#140b07] relative overflow-hidden">
       <AnimatedBackground />
 
       {/* Navigation */}
@@ -317,7 +317,7 @@ const Dashboard = () => {
                 src="/zukii-brand-logo.png"
                 alt="Zukii"
                 className="h-20 md:h-[85px] w-auto"
-                style={{ filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))' }}
+                style={{ filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.5))' }}
               />
             </div>
 
@@ -395,10 +395,10 @@ const Dashboard = () => {
           /* Empty State */
           <div className="animate-fade-in-up stagger-1 opacity-0">
             <div className="glass-card gradient-border rounded-3xl p-12 text-center relative overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-violet-500/10 to-transparent blur-3xl" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-orange-500/10 to-transparent blur-3xl" />
               
-              <div className="empty-state-icon w-24 h-24 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 flex items-center justify-center relative">
-                <svg className="w-12 h-12 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="empty-state-icon w-24 h-24 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 flex items-center justify-center relative">
+                <svg className="w-12 h-12 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                 </svg>
               </div>
@@ -420,7 +420,7 @@ const Dashboard = () => {
 
               <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
                 {[...Array(5)].map((_, i) => (
-                  <div key={i} className="w-1.5 h-1.5 rounded-full bg-violet-500/30" />
+                  <div key={i} className="w-1.5 h-1.5 rounded-full bg-orange-500/30" />
                 ))}
               </div>
             </div>
@@ -433,7 +433,7 @@ const Dashboard = () => {
                 key={website.id}
                 className={`website-card p-6 animate-fade-in-up opacity-0 stagger-${Math.min(index + 1, 6)}`}
               >
-                <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
+                <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
                 
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1 min-w-0">
@@ -441,7 +441,7 @@ const Dashboard = () => {
                       {website.name}
                     </h3>
                     <p className="text-sm text-gray-400 truncate flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 flex-shrink-0 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 flex-shrink-0 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                       </svg>
                       {website.url}
@@ -502,7 +502,7 @@ const Dashboard = () => {
 
       {/* Add Website Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="bg-[rgba(20,15,35,0.95)] backdrop-blur-xl border-[rgba(139,92,246,0.2)] text-white sm:max-w-md rounded-2xl">
+        <DialogContent className="bg-[rgba(28,18,12,0.95)] backdrop-blur-xl border-[rgba(249,115,22,0.2)] text-white sm:max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold font-display">
               Add New <span className="gradient-text">Website</span>
@@ -511,7 +511,7 @@ const Dashboard = () => {
           <form onSubmit={handleAddWebsite} className="space-y-5 mt-4">
             <div className="space-y-2">
               <label htmlFor="modal-name" className="text-sm font-medium text-gray-300 flex items-center gap-2">
-                <svg className="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                 </svg>
                 Website Name
@@ -523,12 +523,12 @@ const Dashboard = () => {
                 onChange={(e) => setWebsiteName(e.target.value)}
                 placeholder="My Company"
                 required
-                className="bg-[rgba(45,35,70,0.3)] border-[rgba(139,92,246,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl input-focus"
+                className="bg-[rgba(60,32,18,0.3)] border-[rgba(249,115,22,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl input-focus"
               />
             </div>
             <div className="space-y-2">
               <label htmlFor="modal-url" className="text-sm font-medium text-gray-300 flex items-center gap-2">
-                <svg className="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                 </svg>
                 Website URL
@@ -540,7 +540,7 @@ const Dashboard = () => {
                 onChange={(e) => setWebsiteUrl(e.target.value)}
                 placeholder="https://example.com"
                 required
-                className="bg-[rgba(45,35,70,0.3)] border-[rgba(139,92,246,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl input-focus"
+                className="bg-[rgba(60,32,18,0.3)] border-[rgba(249,115,22,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl input-focus"
               />
             </div>
             <div className="flex gap-3 pt-4">

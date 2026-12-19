@@ -21,7 +21,7 @@ const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
     scraping: { 
       label: 'Scraping', 
       dotClass: 'status-dot-scraping',
-      bgClass: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400' 
+      bgClass: 'bg-orange-500/10 border-orange-500/30 text-orange-400' 
     },
     ready: { 
       label: 'Ready', 
@@ -58,15 +58,15 @@ const AgentDetailsSkeleton = () => (
     <div className="glass-card gradient-border rounded-3xl p-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex-1">
-          <div className="h-8 bg-violet-500/20 rounded w-1/2 mb-3" />
-          <div className="h-4 bg-violet-500/10 rounded w-1/3" />
+          <div className="h-8 bg-orange-500/20 rounded w-1/2 mb-3" />
+          <div className="h-4 bg-orange-500/10 rounded w-1/3" />
         </div>
-        <div className="h-10 bg-violet-500/20 rounded-full w-24" />
+        <div className="h-10 bg-orange-500/20 rounded-full w-24" />
       </div>
     </div>
     <div className="glass-card gradient-border rounded-3xl p-8">
-      <div className="h-6 bg-violet-500/20 rounded w-32 mb-4" />
-      <div className="h-32 bg-violet-500/10 rounded-xl" />
+      <div className="h-6 bg-orange-500/20 rounded w-32 mb-4" />
+      <div className="h-32 bg-orange-500/10 rounded-xl" />
     </div>
   </div>
 );
@@ -241,9 +241,9 @@ const VoiceAgentDemo = ({ agentId }: { agentId: string }) => {
       case 'connected':
         return { label: 'Connected', subtitle: 'Speak now', color: 'text-emerald-400', bgColor: 'bg-emerald-500/20' };
       case 'speaking':
-        return { label: 'AI Speaking', subtitle: 'Listen...', color: 'text-violet-400', bgColor: 'bg-violet-500/20' };
+        return { label: 'AI Speaking', subtitle: 'Listen...', color: 'text-orange-400', bgColor: 'bg-orange-500/20' };
       case 'listening':
-        return { label: 'Listening', subtitle: 'Speak now', color: 'text-cyan-400', bgColor: 'bg-cyan-500/20' };
+        return { label: 'Listening', subtitle: 'Speak now', color: 'text-amber-400', bgColor: 'bg-amber-500/20' };
       case 'ended':
         return { label: 'Call Ended', subtitle: 'Session complete', color: 'text-gray-400', bgColor: 'bg-gray-500/20' };
       case 'error':
@@ -259,13 +259,13 @@ const VoiceAgentDemo = ({ agentId }: { agentId: string }) => {
   return (
     <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-1 opacity-0 relative overflow-hidden">
       {/* Animated glow border effect */}
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-cyan-500/20 via-violet-500/20 to-fuchsia-500/20 opacity-50 animate-pulse" style={{ animationDuration: '3s' }} />
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 opacity-50 animate-pulse" style={{ animationDuration: '3s' }} />
       
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-white font-display flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/30 to-violet-500/30 flex items-center justify-center">
-              <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center">
+              <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
               </svg>
             </div>
@@ -291,12 +291,12 @@ const VoiceAgentDemo = ({ agentId }: { agentId: string }) => {
 
         {/* Voice Visualization */}
         {isCallActive && (
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border border-violet-500/20">
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-orange-500/10 to-amber-500/10 border border-orange-500/20">
             <div className="flex items-center justify-center gap-1 h-16">
               {[...Array(20)].map((_, i) => (
                 <div
                   key={i}
-                  className="w-1 bg-gradient-to-t from-violet-500 to-cyan-400 rounded-full transition-all duration-100"
+                  className="w-1 bg-gradient-to-t from-orange-500 to-amber-400 rounded-full transition-all duration-100"
                   style={{
                     height: `${Math.max(8, (callStatus === 'speaking' ? volumeLevel * 100 : (callStatus === 'listening' ? 30 + Math.random() * 20 : 10)) * (0.5 + Math.random() * 0.5))}%`,
                     opacity: isCallActive ? 0.8 : 0.3,
@@ -333,10 +333,10 @@ const VoiceAgentDemo = ({ agentId }: { agentId: string }) => {
               disabled={callStatus === 'connecting'}
               className="flex-1 group relative px-6 py-4 rounded-2xl font-semibold text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%)',
+                background: 'linear-gradient(135deg, #f97316 0%, #f59e0b 100%)',
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-violet-600/50 to-cyan-600/50 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-600/50 to-amber-600/50 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative flex items-center justify-center gap-3">
                 {callStatus === 'connecting' ? (
                   <>
@@ -427,12 +427,12 @@ const CallerAgentSection = ({ websiteId, inboundNumber }: { websiteId: string; i
 
   return (
     <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-1 opacity-0 relative overflow-hidden">
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-violet-500/20 opacity-50 animate-pulse" style={{ animationDuration: '3.5s' }} />
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-emerald-500/20 via-amber-500/20 to-orange-500/20 opacity-50 animate-pulse" style={{ animationDuration: '3.5s' }} />
 
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-white font-display flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/30 to-cyan-500/30 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/30 to-amber-500/30 flex items-center justify-center">
               <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
@@ -446,7 +446,7 @@ const CallerAgentSection = ({ websiteId, inboundNumber }: { websiteId: string; i
         </p>
 
         {inboundNumber && (
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20">
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-amber-500/10 border border-emerald-500/20">
             <p className="text-xs text-gray-500 mb-1">Call this agent at</p>
             <a href={`tel:${inboundNumber}`} className="text-2xl font-bold text-emerald-400 font-display tracking-wide">
               {inboundNumber}
@@ -460,7 +460,7 @@ const CallerAgentSection = ({ websiteId, inboundNumber }: { websiteId: string; i
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             placeholder="Make it call: +9198xxxxxxxx"
-            className="flex-1 bg-[rgba(45,35,70,0.3)] border border-[rgba(139,92,246,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl px-4 input-focus"
+            className="flex-1 bg-[rgba(60,32,18,0.3)] border border-[rgba(249,115,22,0.2)] text-white placeholder:text-gray-500 h-12 rounded-xl px-4 input-focus"
             disabled={isCalling}
           />
           <button
@@ -468,7 +468,7 @@ const CallerAgentSection = ({ websiteId, inboundNumber }: { websiteId: string; i
             disabled={isCalling || !phoneNumber.trim()}
             className="px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+              background: 'linear-gradient(135deg, #10b981 0%, #f59e0b 100%)',
             }}
           >
             {isCalling ? 'Calling...' : 'Call now'}
@@ -510,7 +510,7 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
         }
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #0f0d1a 0%, #1a1625 100%);
+            background: linear-gradient(135deg, #140b07 0%, #1c120c 100%);
             color: white;
             min-height: 100vh;
             margin: 0;
@@ -523,7 +523,7 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
         h1 {
             font-size: 2rem;
             margin-bottom: 1rem;
-            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            background: linear-gradient(135deg, #f97316, #f59e0b);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -537,8 +537,8 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
         .hint {
             margin-top: 2rem;
             padding: 1rem 1.5rem;
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.3);
             border-radius: 12px;
             font-size: 0.875rem;
         }
@@ -550,13 +550,13 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 12px;
-            color: #a78bfa;
+            color: #fdba74;
             z-index: 9998;
             transition: opacity 0.3s ease;
         }
         .loading {
             margin-top: 2rem;
-            color: #a78bfa;
+            color: #fdba74;
             font-size: 0.875rem;
         }
         .loading::after {
@@ -754,13 +754,13 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
   return (
     <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-2 opacity-0 relative overflow-hidden">
       {/* Animated glow border effect */}
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-fuchsia-500/20 via-violet-500/20 to-cyan-500/20 opacity-50 animate-pulse" style={{ animationDuration: '4s' }} />
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-rose-500/20 via-orange-500/20 to-amber-500/20 opacity-50 animate-pulse" style={{ animationDuration: '4s' }} />
       
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-white font-display flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-500/30 to-violet-500/30 flex items-center justify-center">
-              <svg className="w-5 h-5 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500/30 to-orange-500/30 flex items-center justify-center">
+              <svg className="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </div>
@@ -777,11 +777,11 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
           {/* Option 1: Open in new window */}
           <button
             onClick={handleOpenTestPage}
-            className="group relative p-4 rounded-2xl bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border border-violet-500/20 hover:border-violet-500/40 transition-all duration-300 text-left"
+            className="group relative p-4 rounded-2xl bg-gradient-to-br from-orange-500/10 to-amber-500/10 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 text-left"
           >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/30 to-cyan-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/30 to-amber-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </div>
@@ -798,21 +798,21 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
             className={`group relative p-4 rounded-2xl border transition-all duration-300 text-left ${
               copiedTestHtml 
                 ? 'bg-emerald-500/10 border-emerald-500/40' 
-                : 'bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 border-violet-500/20 hover:border-violet-500/40'
+                : 'bg-gradient-to-br from-orange-500/10 to-rose-500/10 border-orange-500/20 hover:border-orange-500/40'
             }`}
           >
             <div className="flex items-start gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform ${
                 copiedTestHtml 
                   ? 'bg-emerald-500/30' 
-                  : 'bg-gradient-to-br from-violet-500/30 to-fuchsia-500/30'
+                  : 'bg-gradient-to-br from-orange-500/30 to-rose-500/30'
               }`}>
                 {copiedTestHtml ? (
                   <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 ) : (
-                  <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                 )}
@@ -832,21 +832,21 @@ const DemoPreview = ({ agentId }: { agentId: string }) => {
             className={`group relative p-4 rounded-2xl border transition-all duration-300 text-left ${
               downloadedTestHtml 
                 ? 'bg-emerald-500/10 border-emerald-500/40' 
-                : 'bg-gradient-to-br from-cyan-500/10 to-violet-500/10 border-violet-500/20 hover:border-violet-500/40'
+                : 'bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-orange-500/20 hover:border-orange-500/40'
             }`}
           >
             <div className="flex items-start gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform ${
                 downloadedTestHtml 
                   ? 'bg-emerald-500/30' 
-                  : 'bg-gradient-to-br from-cyan-500/30 to-violet-500/30'
+                  : 'bg-gradient-to-br from-amber-500/30 to-orange-500/30'
               }`}>
                 {downloadedTestHtml ? (
                   <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 ) : (
-                  <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
                 )}
@@ -1002,7 +1002,7 @@ const AgentDetails = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#050208] relative overflow-hidden">
+      <div className="min-h-screen bg-[#140b07] relative overflow-hidden">
         <AnimatedBackground />
         <nav className="nav-glass sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1012,14 +1012,14 @@ const AgentDetails = () => {
                   src="/zukii-brand-logo.png"
                   alt="Zukii"
                   className="h-20 md:h-[85px] w-auto"
-                  style={{ filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))' }}
+                  style={{ filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.5))' }}
                 />
               </div>
             </div>
           </div>
         </nav>
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-          <div className="h-6 bg-violet-500/10 rounded w-40 mb-8 animate-pulse" />
+          <div className="h-6 bg-orange-500/10 rounded w-40 mb-8 animate-pulse" />
           <AgentDetailsSkeleton />
         </main>
       </div>
@@ -1028,10 +1028,10 @@ const AgentDetails = () => {
 
   if (error || !agent) {
     return (
-      <div className="min-h-screen bg-[#050208] flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#140b07] flex items-center justify-center relative overflow-hidden">
         <AnimatedBackground />
         <div className="text-center relative z-10 glass-card gradient-border rounded-3xl p-12 max-w-md mx-4 animate-fade-in-up">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-rose-500/20 to-violet-500/20 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/20 flex items-center justify-center">
             <svg className="w-8 h-8 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -1055,7 +1055,7 @@ const AgentDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050208] relative overflow-hidden">
+    <div className="min-h-screen bg-[#140b07] relative overflow-hidden">
       <AnimatedBackground />
 
       {/* Navigation */}
@@ -1067,7 +1067,7 @@ const AgentDetails = () => {
                 src="/zukii-brand-logo.png"
                 alt="Zukii"
                 className="h-20 md:h-[85px] w-auto"
-                style={{ filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))' }}
+                style={{ filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.5))' }}
               />
             </div>
           </div>
@@ -1096,7 +1096,7 @@ const AgentDetails = () => {
                 href={agent.websiteUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-violet-400 transition-colors text-sm inline-flex items-center gap-1 group"
+                className="text-gray-400 hover:text-orange-400 transition-colors text-sm inline-flex items-center gap-1 group"
               >
                 {agent.websiteUrl}
                 <svg className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1109,9 +1109,9 @@ const AgentDetails = () => {
 
           {/* Agent ID Info */}
           {agent.vapiAgentId && (
-            <div className="mt-4 pt-4 border-t border-violet-500/20">
+            <div className="mt-4 pt-4 border-t border-orange-500/20">
               <p className="text-xs text-gray-500">
-                Agent ID: <code className="text-violet-400 bg-violet-400/10 px-2 py-0.5 rounded">{agent.vapiAgentId}</code>
+                Agent ID: <code className="text-orange-400 bg-orange-400/10 px-2 py-0.5 rounded">{agent.vapiAgentId}</code>
               </p>
             </div>
           )}
@@ -1126,7 +1126,7 @@ const AgentDetails = () => {
         <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-1 opacity-0">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold text-white font-display flex items-center gap-2">
-              <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
               Embed Code
@@ -1159,18 +1159,18 @@ const AgentDetails = () => {
           </div>
 
           <p className="text-gray-400 text-sm mb-6">
-            Add this code snippet to your website to embed the voice AI agent. Place it just before the closing <code className="text-cyan-400 bg-cyan-400/10 px-1.5 py-0.5 rounded font-mono text-xs">&lt;/body&gt;</code> tag.
+            Add this code snippet to your website to embed the voice AI agent. Place it just before the closing <code className="text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded font-mono text-xs">&lt;/body&gt;</code> tag.
           </p>
 
           <div className="relative">
             <div className="code-block p-6 overflow-x-auto">
-              <div className="flex items-center gap-2 mb-4 pb-4 border-b border-violet-500/10">
+              <div className="flex items-center gap-2 mb-4 pb-4 border-b border-orange-500/10">
                 <div className="w-3 h-3 rounded-full bg-rose-500/50" />
                 <div className="w-3 h-3 rounded-full bg-amber-500/50" />
                 <div className="w-3 h-3 rounded-full bg-emerald-500/50" />
                 <span className="ml-2 text-xs text-gray-500 font-mono">embed-code.html</span>
               </div>
-              <code className="text-sm font-mono text-violet-300 leading-relaxed block whitespace-pre-wrap break-all">
+              <code className="text-sm font-mono text-orange-300 leading-relaxed block whitespace-pre-wrap break-all">
                 {agent.embedCode}
               </code>
             </div>
@@ -1178,9 +1178,9 @@ const AgentDetails = () => {
             {agent.status === 'ready' && (
               <div 
                 onClick={handleCopyCode}
-                className="absolute inset-0 cursor-pointer opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center bg-violet-500/5 rounded-xl"
+                className="absolute inset-0 cursor-pointer opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center bg-orange-500/5 rounded-xl"
               >
-                <div className="bg-violet-500/20 backdrop-blur-sm px-4 py-2 rounded-lg text-violet-300 text-sm font-medium flex items-center gap-2">
+                <div className="bg-orange-500/20 backdrop-blur-sm px-4 py-2 rounded-lg text-orange-300 text-sm font-medium flex items-center gap-2">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
@@ -1222,7 +1222,7 @@ const AgentDetails = () => {
         {/* Instructions */}
         <div className="glass-card gradient-border rounded-3xl p-8 mt-6 animate-fade-in-up stagger-2 opacity-0">
           <h2 className="text-xl font-bold text-white mb-6 font-display flex items-center gap-2">
-            <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
             </svg>
             Integration Instructions
@@ -1231,11 +1231,11 @@ const AgentDetails = () => {
             {[
               { step: 1, text: 'Copy the embed code above by clicking the "Copy Code" button.' },
               { step: 2, text: 'Open your website\'s HTML file or template where you want to add the voice agent.' },
-              { step: 3, text: <>Paste the code just before the closing <code className="text-cyan-400 bg-cyan-400/10 px-1.5 py-0.5 rounded font-mono text-xs">&lt;/body&gt;</code> tag.</> },
+              { step: 3, text: <>Paste the code just before the closing <code className="text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded font-mono text-xs">&lt;/body&gt;</code> tag.</> },
               { step: 4, text: 'Save and publish your changes. The voice AI widget will appear on your website.' },
             ].map(({ step, text }) => (
               <li key={step} className="flex items-start gap-4 group">
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500/30 to-fuchsia-500/30 text-white text-sm font-bold flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500/30 to-rose-500/30 text-white text-sm font-bold flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                   {step}
                 </span>
                 <span className="text-gray-300 text-sm pt-1">{text}</span>
@@ -1248,11 +1248,11 @@ const AgentDetails = () => {
         <div className="mt-6 text-center animate-fade-in-up stagger-3 opacity-0">
           <p className="text-gray-500 text-sm">
             Need help? Check out our{' '}
-            <a href="#" className="text-violet-400 hover:text-violet-300 transition-colors">
+            <a href="#" className="text-orange-400 hover:text-orange-300 transition-colors">
               documentation
             </a>{' '}
             or{' '}
-            <a href="#" className="text-violet-400 hover:text-violet-300 transition-colors">
+            <a href="#" className="text-orange-400 hover:text-orange-300 transition-colors">
               contact support
             </a>
             .

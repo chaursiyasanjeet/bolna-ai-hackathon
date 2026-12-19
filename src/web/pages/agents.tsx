@@ -33,7 +33,7 @@ const StatusBadge = ({ status }: { status: WebsiteStatus }) => {
     },
     scraping: {
       label: 'Scraping',
-      bgClass: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400',
+      bgClass: 'bg-orange-500/10 border-orange-500/30 text-orange-400',
     },
     ready: {
       label: 'Ready',
@@ -76,7 +76,7 @@ const Agents = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050208] relative overflow-hidden">
+    <div className="min-h-screen bg-[#140b07] relative overflow-hidden">
       <AnimatedBackground />
 
       <nav className="nav-glass sticky top-0 z-50">
@@ -87,7 +87,7 @@ const Agents = () => {
                 src="/zukii-brand-logo.png"
                 alt="Zukii"
                 className="h-20 md:h-[85px] w-auto"
-                style={{ filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.5))' }}
+                style={{ filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.5))' }}
               />
             </div>
             <div className="flex items-center gap-4 text-sm">
@@ -125,7 +125,7 @@ const Agents = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {agentCapabilities.map((item) => (
               <div key={item.step} className="glass-card gradient-border rounded-2xl p-6">
-                <div className="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-sm font-semibold flex items-center justify-center mb-4">
+                <div className="w-8 h-8 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300 text-sm font-semibold flex items-center justify-center mb-4">
                   {item.step}
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 font-display">{item.title}</h3>
@@ -145,8 +145,8 @@ const Agents = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(3)].map((_, i) => (
               <div key={i} className="website-card p-6 animate-pulse">
-                <div className="h-5 bg-violet-500/20 rounded w-3/4 mb-2" />
-                <div className="h-4 bg-violet-500/10 rounded w-1/2" />
+                <div className="h-5 bg-orange-500/20 rounded w-3/4 mb-2" />
+                <div className="h-4 bg-orange-500/10 rounded w-1/2" />
               </div>
             ))}
           </div>
